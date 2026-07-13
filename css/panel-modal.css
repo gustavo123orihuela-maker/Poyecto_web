@@ -1,0 +1,256 @@
+/* ==========================================================================
+   panel-modal.css
+   NUEVO archivo (no modifica estilos.css original).
+   Estilos para:
+     1. Retícula activa cuando el jugador mira un panel interactivo
+     2. Texto de ayuda "Clic para ver más"
+     3. Modal que muestra/edita el contenido (texto + imagen) de cada panel
+     4. Botón "Volver a Atsiri" para regresar al landing
+   ========================================================================== */
+
+:root {
+  --atsiri-cream: #F5F0E6;
+  --atsiri-cream-light: #FAF7F1;
+  --atsiri-ink: #1C1815;
+  --atsiri-ink-soft: #322A24;
+  --atsiri-coral: #DD7A56;
+  --atsiri-stone: #6B6259;
+  --atsiri-stone-light: #D8CFC4;
+}
+
+/* ---- 1. Retícula activa ---- */
+#reticle {
+  transition: width 0.15s ease, height 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+#reticle.reticle-active {
+  width: 16px;
+  height: 16px;
+  border-color: var(--atsiri-coral);
+  background: rgba(221, 122, 86, 0.28);
+}
+
+/* ---- 2. Texto de ayuda cerca de la retícula ---- */
+.interact-hint {
+  position: absolute;
+  top: calc(50% + 22px);
+  left: 50%;
+  transform: translate(-50%, 0);
+  background: rgba(20, 14, 10, 0.8);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+}
+.interact-hint.visible {
+  opacity: 1;
+}
+
+/* ---- 3. Botón fijo para volver al landing ---- */
+.back-home-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 20px;
+  transition: background 0.15s ease;
+}
+.back-home-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+/* ---- 4. Overlay + modal de contenido de panel ---- */
+.panel-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 13, 9, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.panel-modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.panel-modal {
+  background: var(--atsiri-cream-light);
+  border-radius: 18px;
+  padding: 30px;
+  max-width: 460px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.2s ease;
+}
+.panel-modal-overlay.open .panel-modal {
+  transform: translateY(0) scale(1);
+}
+
+.panel-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: rgba(28, 24, 21, 0.06);
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--atsiri-ink);
+}
+.panel-modal-close:hover {
+  background: rgba(28, 24, 21, 0.12);
+}
+
+.panel-modal-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  padding-right: 30px;
+  color: var(--atsiri-ink);
+}
+
+.panel-modal-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #e7ded0, #d8cbb5);
+  display: block;
+}
+
+.panel-modal-empty {
+  font-size: 14px;
+  color: var(--atsiri-stone);
+  font-style: italic;
+  margin: 0 0 18px;
+  line-height: 1.6;
+}
+
+.panel-modal-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4A4440;
+  margin: 0 0 20px;
+  white-space: pre-wrap;
+}
+
+.panel-modal-edit-btn {
+  background: none;
+  border: 1px solid var(--atsiri-stone-light);
+  padding: 9px 18px;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--atsiri-stone);
+}
+.panel-modal-edit-btn:hover {
+  background: #EFE7DA;
+  border-color: var(--atsiri-stone);
+}
+
+.panel-modal-edit {
+  display: none;
+  border-top: 1px solid var(--atsiri-stone-light);
+  margin-top: 4px;
+  padding-top: 18px;
+}
+.panel-modal-edit label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin: 14px 0 6px;
+  color: var(--atsiri-stone);
+}
+.panel-modal-edit label:first-child {
+  margin-top: 0;
+}
+.panel-modal-edit input,
+.panel-modal-edit textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--atsiri-stone-light);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  box-sizing: border-box;
+  resize: vertical;
+  background: #fff;
+  color: var(--atsiri-ink);
+}
+.panel-modal-edit input:focus,
+.panel-modal-edit textarea:focus {
+  outline: none;
+  border-color: var(--atsiri-coral);
+}
+
+.panel-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.panel-modal-actions button {
+  flex: 1;
+  padding: 11px;
+  border-radius: 20px;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn-primary-modal {
+  background: var(--atsiri-ink);
+  color: #fff;
+}
+.btn-primary-modal:hover {
+  background: var(--atsiri-ink-soft);
+}
+.btn-secondary-modal {
+  background: #EFE9DF;
+  color: var(--atsiri-ink);
+}
+.btn-secondary-modal:hover {
+  background: #E4DCCE;
+}
+
+@media (max-width: 600px) {
+  .panel-modal {
+    padding: 22px;
+  }
+  .panel-modal-title {
+    font-size: 20px;
+  }
+}

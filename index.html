@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atsiri — Feria Artesanal Virtual</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+<!-- ============================== HEADER ============================== -->
+<header class="site-header" id="siteHeader">
+  <a href="index.html" class="logo">Atsiri</a>
+
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html" class="active">Inicio</a>
+    <a href="feria-virtual.html">Feria Virtual</a>
+    <a href="#" class="nav-disabled" title="Próximamente">Portal Vendedor</a>
+  </nav>
+
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero">
+  <div class="editable-image hero-media" data-image-key="hero_bg" data-placeholder-label="Agregar foto del bosque">
+    <div class="editable-image-placeholder hero-placeholder">
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 17l4.5-5.5a2 2 0 013.1 0L16 17M13.5 12.5l1.9-2.3a2 2 0 013.1 0L21 14"/><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/></svg>
+      <span>Agregar foto del bosque</span>
+    </div>
+    <img class="editable-image-img" src="Fondo/Fonfo_bosque.jpg" alt="Bosque amazónico">
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="trust-row">
+      <div class="avatar-stack">
+        <span class="avatar" style="background:#DD7A56;">A</span>
+        <span class="avatar" style="background:#6C8A5E;">R</span>
+        <span class="avatar" style="background:#9C6B9E;">M</span>
+      </div>
+      <span>Más de 500 artesanos confían en nosotros</span>
+    </div>
+
+    <h1>Bienvenidos a<br><em>Atsiri</em></h1>
+
+    <p class="hero-desc">Explora Atsiri, la feria artesanal virtual que celebra la riqueza cultural de la comunidad Asháninka. Recorre chozas temáticas, descubre piezas únicas elaboradas por talentosos artesanos y conoce la historia, el significado y la tradición que dan vida a cada creación. Vive una experiencia inmersiva que conecta la cultura con la tecnología.</p>
+
+    <a href="feria-virtual.html" class="btn btn-cta">
+      Explorar la Feria Atsiri
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <div class="scroll-indicator" aria-hidden="true">
+    <svg viewBox="0 0 24 36" width="18" height="28" fill="none" stroke="white" stroke-width="1.5"><rect x="1" y="1" width="22" height="34" rx="11"/><circle class="scroll-dot" cx="12" cy="10" r="2.4" fill="white"/></svg>
+  </div>
+</section>
+
+<!-- ============================== COMUNIDAD ============================== -->
+<section class="community">
+  <div class="editable-image community-media" data-image-key="community_photo" data-placeholder-label="Agregar foto de un artesano">
+    <div class="editable-image-placeholder">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 17l4.5-5.5a2 2 0 013.1 0L16 17M13.5 12.5l1.9-2.3a2 2 0 013.1 0L21 14"/><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/></svg>
+      <span>Agregar foto de un artesano</span>
+    </div>
+    <img class="editable-image-img" src="Fondo/Artesano.jpg" alt="Artesano trabajando">
+  </div>
+
+  <div class="community-content">
+    <span class="badge-peach">Nuestra Comunidad</span>
+    <h2>El arte que une culturas y corazones</h2>
+    <p>Somos un puente entre los artesanos tradicionales y las personas que valoran el patrimonio cultural. Cada pieza en nuestra feria cuenta una historia: la de una comunidad que ha preservado sus técnicas ancestrales por generaciones y que hoy comparte su arte con el mundo.</p>
+    <p>Más que una tienda, somos un espacio donde la tradición se encuentra con la tecnología para crear una experiencia de compra con significado.</p>
+    <a href="feria-virtual.html" class="btn btn-tan">
+      Conoce a los artesanos
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============================== PRODUCTOS DESTACADOS ============================== -->
+<section class="featured-products">
+  <div class="section-header">
+    <div>
+      <h2>Productos <span class="accent">Destacados</span></h2>
+      <p>Descubre las piezas más valoradas por nuestra comunidad</p>
+    </div>
+    <span class="badge-dark">Nuevas piezas cada semana</span>
+  </div>
+
+  <div class="products-scroll" id="productsScroll"><!-- generado por landing.js --></div>
+  <p class="scroll-hint">Desliza para ver más</p>
+</section>
+
+<!-- ============================== COLECCIONES ============================== -->
+<section class="collections">
+  <div class="collections-header">
+    <h2>Colecciones<br>artesanales</h2>
+    <p>Explora nuestras colecciones organizadas por tipo de artesanía. Cada categoría representa una tradición única, preservada por generaciones de artesanos dedicados a mantener vivo el patrimonio cultural de sus comunidades.</p>
+  </div>
+
+  <div class="collections-grid">
+    <div class="collection-card editable-image" data-image-key="collection_ceramica" data-placeholder-label="Agregar foto">
+      <span class="collection-badge">Destacado</span>
+      <div class="editable-image-placeholder">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 17l4.5-5.5a2 2 0 013.1 0L16 17M13.5 12.5l1.9-2.3a2 2 0 013.1 0L21 14"/><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/></svg>
+        <span>Agregar foto</span>
+      </div>
+      <img class="editable-image-img" src="imagenes/Ceramicas.jpg" alt="Cerámicas">
+      <div class="collection-label">Cerámicas</div>
+    </div>
+
+    <div class="collection-card editable-image" data-image-key="collection_joyeria" data-placeholder-label="Agregar foto">
+      <div class="editable-image-placeholder">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 17l4.5-5.5a2 2 0 013.1 0L16 17M13.5 12.5l1.9-2.3a2 2 0 013.1 0L21 14"/><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/></svg>
+        <span>Agregar foto</span>
+      </div>
+      <img class="editable-image-img" src="imagenes/Joyeria_arte.jpg" alt="Joyería Artesanal">
+      <div class="collection-label">Joyería Artesanal</div>
+    </div>
+
+    <div class="collection-card editable-image" data-image-key="collection_textileria" data-placeholder-label="Agregar foto">
+      <div class="editable-image-placeholder">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 17l4.5-5.5a2 2 0 013.1 0L16 17M13.5 12.5l1.9-2.3a2 2 0 013.1 0L21 14"/><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/></svg>
+        <span>Agregar foto</span>
+      </div>
+      <img class="editable-image-img" src="imagenes/Textil.jpg" alt="Textilería">
+      <div class="collection-label">Textilería</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TESTIMONIOS ============================== -->
+<section class="testimonials">
+  <h2>Lo que dice nuestra <span class="accent">comunidad</span></h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <span class="quote-mark">&ldquo;</span>
+      <p>Gracias a Atsiri, mis tejidos ahora llegan a personas de todo el mundo que valoran nuestra cultura. Cada venta es un reconocimiento a siglos de tradición textil.</p>
+      <div class="testimonial-author">
+        <span class="avatar" style="background:#C96B4E;">M</span>
+        <div>
+          <strong>María Elena Quispe</strong>
+          <small>Artesana textil · Cusco, Perú</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <span class="quote-mark">&ldquo;</span>
+      <p>Compartir el significado cultural de cada pieza de cerámica con los compradores ha sido transformador. Ahora no solo vendo cerámica, comparto historia.</p>
+      <div class="testimonial-author">
+        <span class="avatar" style="background:#6C8A5E;">C</span>
+        <div>
+          <strong>Carlos Mendoza</strong>
+          <small>Ceramista · Ayacucho, Perú</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <span class="quote-mark">&ldquo;</span>
+      <p>Recorrer las chozas virtuales fue mágico. Pude conocer la historia detrás de cada pieza antes de comprar. Es como viajar sin salir de casa.</p>
+      <div class="testimonial-author">
+        <span class="avatar" style="background:#9C6B9E;">J</span>
+        <div>
+          <strong>Jorge Ramírez</strong>
+          <small>Comprador · Lima, Perú</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="editable-image testimonial-photo-card" data-image-key="testimonial_photo" data-placeholder-label="Agregar foto de artesana">
+      <div class="editable-image-placeholder">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 17l4.5-5.5a2 2 0 013.1 0L16 17M13.5 12.5l1.9-2.3a2 2 0 013.1 0L21 14"/><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/></svg>
+        <span>Agregar foto de artesana</span>
+      </div>
+      <img class="editable-image-img" src="imagenes/Joyeria_Indigena.jpeg" alt="Rosa Fernández">
+      <div class="testimonial-photo-caption">
+        <strong>Rosa Fernández</strong>
+        <small>Joyería artesanal · Satipo, Perú</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CTA FINAL ============================== -->
+<section class="final-cta">
+  <div class="editable-image final-cta-media" data-image-key="final_cta_bg" data-placeholder-label="Agregar foto aérea de la selva">
+    <div class="editable-image-placeholder final-cta-placeholder">
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 17l4.5-5.5a2 2 0 013.1 0L16 17M13.5 12.5l1.9-2.3a2 2 0 013.1 0L21 14"/><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/></svg>
+      <span>Agregar foto aérea de la selva</span>
+    </div>
+    <img class="editable-image-img" src="imagenes/final_cta_bg.png" alt="Selva al atardecer">
+  </div>
+  <div class="final-cta-overlay"></div>
+
+  <div class="final-cta-content">
+    <h2>Vive la experiencia</h2>
+    <p>Recorre la selva, descubre artesanías únicas y llévate un pedacito de nuestra cultura</p>
+    <a href="feria-virtual.html" class="btn btn-final">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      Ingresar a Atsiri
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <span class="logo">Atsiri</span>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="feria-virtual.html">Feria Virtual</a>
+      <a href="#" class="nav-disabled" title="Próximamente">Portal Vendedor</a>
+    </nav>
+  </div>
+  <p class="footer-bottom">© 2026 Atsiri — Feria artesanal virtual de la comunidad Asháninka.</p>
+</footer>
+
+<script src="js/landing.js"></script>
+</body>
+</html>

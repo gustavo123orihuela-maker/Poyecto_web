@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feria Virtual — Atsiri</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Aquí se vincula tu archivo CSS original (sin cambios) -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- NUEVO: estilos para retícula activa, pista de interacción y modal de contenido -->
+    <link rel="stylesheet" href="css/panel-modal.css">
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <div id="controls-ui">
+        <h3>Controles:</h3>
+        <ul>
+            <li><strong>Moverse:</strong> Teclas W, A, S, D o Flechas</li>
+            <li><strong>Mirar:</strong> Mueve el mouse por la pantalla</li>
+            <li><strong>Interactuar:</strong> Apunta el círculo al centro</li>
+        </ul>
+    </div>
+
+    <a href="index.html" class="back-home-btn">← Volver a Atsiri</a>
+
+    <div id="reticle"></div>
+    <div id="interact-hint" class="interact-hint">Clic para ver más</div>
+
+    <!-- NUEVO: Modal de contenido de panel (texto + imagen, editable) -->
+    <div id="panel-modal-overlay" class="panel-modal-overlay">
+      <div class="panel-modal">
+        <button id="panelModalClose" class="panel-modal-close" aria-label="Cerrar">&times;</button>
+        <h3 id="panelModalTitle" class="panel-modal-title"></h3>
+
+        <div id="panelModalView" class="panel-modal-view">
+          <img id="panelModalImage" class="panel-modal-image" alt="">
+          <p id="panelModalEmpty" class="panel-modal-empty">Aún no se agregó contenido para este panel.</p>
+          <p id="panelModalText" class="panel-modal-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primero cargas la librería de Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Después cargas tu archivo de JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
